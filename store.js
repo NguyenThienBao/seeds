@@ -181,7 +181,8 @@
 
   // Today's suggested watering per seed with a weekly intention.
   // What is still needed this week (counted up to yesterday) is spread evenly over the days left, today included,
-  // so watering today never shrinks today's own suggestion.
+  // so watering today never shrinks today's own suggestion. Rounded to the nearest 15 minutes (at least 15m while
+  // anything is still needed); a rounding shortfall moves to the following days, so the week still adds up.
   function todayPlan(d, now = today()) {
     const wk = weekView(d, isoWeek(now));
     const idx = dayIndex(now);
@@ -193,7 +194,8 @@
         const week = sum(arr);
         const before = sum(arr.slice(0, idx));
         const done = arr[idx];
-        const suggested = Math.max(0, Math.ceil((s.target - before) / daysLeft));
+        const need = s.target - before;
+        const suggested = need > 0 ? Math.max(1, Math.round(need / daysLeft)) : 0;
         const status = week >= s.target ? 'week' : done >= suggested ? 'today' : 'todo';
         return { id: s.id, name: s.name, target: s.target, week, done, suggested, left: Math.max(0, suggested - done), status };
       });
