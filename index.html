@@ -66,6 +66,19 @@
   .bar i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
 
   .empty { text-align: center; padding: 28px 8px; color: var(--muted); }
+  .today { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px 4px; margin-bottom: 14px; box-shadow: var(--shadow); }
+  .today-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+  .trow { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; width: 100%; text-align: left; background: none; border: 0;
+    border-top: 1px solid var(--line); padding: 10px 0; cursor: pointer; }
+  .trow:first-of-type { border-top: 0; }
+  .trow .tname { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+  .trow .tval { font-weight: 600; color: var(--accent); text-align: right; }
+  .trow .tval small { color: var(--muted); font-weight: 400; }
+  .trow .bar { grid-column: 1 / -1; height: 4px; }
+  .trow.st-today .bar, .trow.st-week .bar { display: none; }
+  .trow.st-today .tname, .trow.st-week .tname { color: var(--muted); font-weight: 400; }
+  .ok { color: var(--accent); font-weight: 500; }
+  .hint { margin: 0 0 12px; }
 
   .btn { display: inline-flex; justify-content: center; align-items: center; min-height: 48px; padding: 0 18px; border-radius: 14px;
     border: 1px solid var(--line); background: var(--surface); font-weight: 600; cursor: pointer; }

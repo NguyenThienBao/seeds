@@ -179,6 +179,26 @@
     return r ? `${h}h ${r}m` : `${h}h`;
   }
 
+  // Today's suggested watering per seed with a weekly intention.
+  // What is still needed this week (counted up to yesterday) is spread evenly over the days left, today included,
+  // so watering today never shrinks today's own suggestion.
+  function todayPlan(d, now = today()) {
+    const wk = weekView(d, isoWeek(now));
+    const idx = dayIndex(now);
+    const daysLeft = 7 - idx;
+    return d.seeds
+      .filter((s) => s.id !== S0 && s.target > 0 && !isDormant(s, now))
+      .map((s) => {
+        const arr = wk.days[s.id] || [0, 0, 0, 0, 0, 0, 0];
+        const week = sum(arr);
+        const before = sum(arr.slice(0, idx));
+        const done = arr[idx];
+        const suggested = Math.max(0, Math.ceil((s.target - before) / daysLeft));
+        const status = week >= s.target ? 'week' : done >= suggested ? 'today' : 'todo';
+        return { id: s.id, name: s.name, target: s.target, week, done, suggested, left: Math.max(0, suggested - done), status };
+      });
+  }
+
   // ---------- export / import ----------
   function exportJSON(d) {
     return JSON.stringify({ app: 'Seeds', format: 1, exported: new Date().toISOString(), unit: '15m', data: d });
@@ -220,7 +240,7 @@
     fresh, normalize, load, save, seedById,
     addSeed, updateSeed, deleteSeed, isDormant,
     water, deleteLog, packOldWeeks, deletePeriod,
-    weekView, sum, fmtBlocks, exportJSON, exportCSV, importJSON,
+    weekView, todayPlan, sum, fmtBlocks, exportJSON, exportCSV, importJSON,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Store = api;

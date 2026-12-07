@@ -64,6 +64,7 @@
       <div><span class="k">Mindful this week</span><b>${S.fmtBlocks(mindfulOf(wk.days))}</b></div>
       <div class="poison"><span class="k">Tham, sân, si</span><b>${S.fmtBlocks(S.sum(wk.days[S.S0]))}</b></div>
     </section>`;
+    html += todayCard(now, growing.length > 1);
     html += '<div class="grid">';
     growing.forEach((s) => {
       const b = S.sum(wk.days[s.id]);
@@ -80,6 +81,31 @@
         <button class="btn primary" data-plant>Plant a seed</button></div>`;
     }
     v.innerHTML = html;
+  }
+
+  // "Today" card: how much each seed with a weekly intention needs today to stay on pace.
+  function todayCard(now, hasSeeds) {
+    const plan = S.todayPlan(data, now);
+    if (!plan.length) {
+      return hasSeeds ? '<p class="muted small hint">Give a seed a weekly intention to see how much to water it each day.</p>' : '';
+    }
+    const order = { todo: 0, today: 1, week: 2 };
+    plan.sort((a, b) => order[a.status] - order[b.status]);
+    const daysLeft = 7 - S.dayIndex(now);
+    const open = plan.filter((p) => p.status === 'todo').length;
+    let html = `<section class="today">
+      <div class="today-head"><b>Today</b><span class="muted small">${open ? `${open} to water` : 'all watered'} · ${daysLeft === 1 ? 'last day of the week' : `${daysLeft} days left this week`}</span></div>`;
+    plan.forEach((p) => {
+      const value = p.status === 'week' ? '<span class="ok">✓ week done</span>'
+        : p.status === 'today' ? '<span class="ok">✓ done today</span>'
+        : `${S.fmtBlocks(p.left)} left <small>of ${S.fmtBlocks(p.suggested)}</small>`;
+      const pct = p.status === 'todo' ? Math.min(100, (p.done / p.suggested) * 100) : 100;
+      html += `<button class="trow st-${p.status}" data-water="${p.id}">
+        <span class="tname">${esc(p.name)}</span><span class="tval">${value}</span>
+        <span class="bar"><i style="width:${pct}%"></i></span>
+      </button>`;
+    });
+    return `${html}</section>`;
   }
 
   function renderWeek(v) {
