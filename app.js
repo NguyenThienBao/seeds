@@ -95,6 +95,7 @@
       <div><b>${label}</b><small>${wk.week}</small></div>
       <button class="icon" data-wk="1" aria-label="Next week" ${weekCursor === cur ? 'disabled' : ''}>›</button>
     </div>
+    ${weekCursor === cur ? '' : '<button class="btn wide weeknow" data-wk="now">Back to current week</button>'}
     <section class="strip">
       <div><span class="k">Mindful</span><b>${S.fmtBlocks(mindfulOf(wk.days))}</b></div>
       <div class="poison"><span class="k">Tham, sân, si</span><b>${S.fmtBlocks(S.sum(wk.days[S.S0]))}</b></div>
@@ -363,7 +364,12 @@
     else if (t.dataset.water) openWater(t.dataset.water);
     else if (t.hasAttribute('data-plant')) openSeedForm(null);
     else if (t.dataset.edit) openSeedForm(t.dataset.edit);
-    else if (t.dataset.wk) { weekCursor = S.isoWeek(S.addDays(S.weekStart(weekCursor), 7 * Number(t.dataset.wk))); render(); }
+    else if (t.dataset.wk) {
+      weekCursor = t.dataset.wk === 'now'
+        ? S.isoWeek(S.today())
+        : S.isoWeek(S.addDays(S.weekStart(weekCursor), 7 * Number(t.dataset.wk)));
+      render();
+    }
     else if (t.dataset.dellog) {
       const snap = snapshot();
       S.deleteLog(data, t.dataset.dellog); persist(); render();
