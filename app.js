@@ -59,7 +59,8 @@
     const now = S.today();
     const wk = S.weekView(data, S.isoWeek(now));
     const growing = data.seeds.filter((s) => !S.isDormant(s, now));
-    let html = backupBanner();
+    let html = '<p class="motto">Love is care, responsibility, respect and understanding.</p>';
+    html += backupBanner();
     html += `<section class="strip">
       <div><span class="k">Mindful this week</span><b>${S.fmtBlocks(mindfulOf(wk.days))}</b></div>
       <div class="poison"><span class="k">Tham, sân, si</span><b>${S.fmtBlocks(S.sum(wk.days[S.S0]))}</b></div>
