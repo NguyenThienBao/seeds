@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Seeds</title>
+<meta name="description" content="Water the seeds you love with your time.">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161a16" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  :root {
+    --bg: #f6f3ec; --surface: #fffdf8; --line: #e4ddcf; --text: #24261f; --muted: #6f6c62;
+    --accent: #4f7a4a; --accent-soft: #e3ecdc; --accent-ink: #ffffff;
+    --poison: #a5562f; --poison-soft: #f6e6dc;
+    --danger: #b3261e; --l1: #d4e3cc; --l2: #a9c79b; --l3: #79a56c; --l4: #4f7a4a;
+    --shadow: 0 1px 2px rgba(40, 35, 20, .06), 0 4px 16px rgba(40, 35, 20, .06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161a16; --surface: #1f241f; --line: #323a31; --text: #e9e7df; --muted: #a2a597;
+      --accent: #8fbf84; --accent-soft: #2a3628; --accent-ink: #10150f;
+      --poison: #e39a72; --poison-soft: #3a2a21;
+      --danger: #f2877e; --l1: #2f402c; --l2: #46633f; --l3: #6a9560; --l4: #8fbf84;
+      --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); }
+  body {
+    font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    padding: env(safe-area-inset-top) 0 calc(72px + env(safe-area-inset-bottom));
+    min-height: 100vh;
+  }
+  button, input { font: inherit; color: inherit; }
+  header { padding: 18px 16px 6px; display: flex; align-items: baseline; gap: 10px; }
+  header h1 { margin: 0; font-size: 26px; letter-spacing: -.01em; }
+  header span { color: var(--muted); font-size: 14px; }
+  main { padding: 8px 16px 24px; max-width: 560px; margin: 0 auto; }
+  h3 { font-size: 15px; margin: 24px 0 8px; }
+  p { margin: 8px 0; }
+  .muted { color: var(--muted); }
+  .small { font-size: 13px; }
+  .center { text-align: center; padding: 24px 0; }
+
+  .banner { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--poison-soft);
+    border-radius: 12px; padding: 10px 14px; font-size: 14px; margin-bottom: 12px; }
+  .strip { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .strip > div { background: var(--accent-soft); border-radius: 14px; padding: 10px 14px; }
+  .strip .poison { background: var(--poison-soft); }
+  .strip .k { display: block; font-size: 12px; color: var(--muted); }
+  .strip b { font-size: 20px; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .card { text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px;
+    min-height: 92px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; box-shadow: var(--shadow); cursor: pointer; }
+  .card:active { transform: scale(.98); }
+  .card .name { font-weight: 600; overflow-wrap: anywhere; }
+  .card .amt { font-size: 15px; color: var(--accent); font-weight: 600; }
+  .card .amt small { color: var(--muted); font-weight: 400; }
+  .card.s0 { grid-column: 1 / -1; min-height: 0; flex-direction: row; align-items: center; background: var(--poison-soft); border-color: transparent; }
+  .card.s0 .amt { color: var(--poison); }
+  .bar { display: block; height: 5px; border-radius: 3px; background: var(--line); overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+
+  .empty { text-align: center; padding: 28px 8px; color: var(--muted); }
+
+  .btn { display: inline-flex; justify-content: center; align-items: center; min-height: 48px; padding: 0 18px; border-radius: 14px;
+    border: 1px solid var(--line); background: var(--surface); font-weight: 600; cursor: pointer; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn.danger { color: var(--danger); }
+  .btn:disabled { opacity: .45; }
+  .btn.wide { width: 100%; margin-top: 10px; }
+  .link { background: none; border: 0; color: var(--accent); font-weight: 600; padding: 6px; cursor: pointer; }
+  .icon { width: 44px; height: 44px; border-radius: 22px; border: 0; background: transparent; font-size: 26px; line-height: 1; cursor: pointer; }
+  .icon:disabled { opacity: .25; }
+
+  .weeknav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; text-align: center; }
+  .weeknav small { display: block; color: var(--muted); font-size: 12px; }
+  .rows { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 6px 14px; }
+  .row { display: grid; grid-template-columns: 1fr 140px; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+  .row.head { border-top: 0; padding: 4px 0 0; }
+  .row .label { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .row .label b { overflow-wrap: anywhere; }
+  .row .label small { color: var(--muted); }
+  .row.s0 .label b { color: var(--poison); }
+  .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .days i { aspect-ratio: 1; border-radius: 4px; background: var(--bg); font-style: normal; font-size: 11px; color: var(--muted); text-align: center; }
+  .row.head .days i { background: none; aspect-ratio: auto; }
+  .days i.l1 { background: var(--l1); } .days i.l2 { background: var(--l2); } .days i.l3 { background: var(--l3); } .days i.l4 { background: var(--l4); }
+  .row.s0 .days i.l1, .row.s0 .days i.l2, .row.s0 .days i.l3, .row.s0 .days i.l4 { background: var(--poison); opacity: .35; }
+  .row.s0 .days i.l3, .row.s0 .days i.l4 { opacity: .8; }
+
+  .log { list-style: none; margin: 0; padding: 0; }
+  .log li { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .log p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+  .x { border: 0; background: none; font-size: 22px; color: var(--muted); width: 40px; height: 40px; cursor: pointer; flex: none; }
+
+  .list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+  .item { display: flex; justify-content: space-between; gap: 12px; text-align: left; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 14px; padding: 12px 14px; cursor: pointer; }
+  .item small { display: block; color: var(--muted); font-size: 13px; }
+  .item .meta { text-align: right; font-size: 12px; color: var(--muted); flex: none; }
+  .item.s0 { background: var(--poison-soft); border-color: transparent; }
+  .list.dormant .item { opacity: .7; }
+
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0; }
+  .stats div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+  .stats dt { font-size: 12px; color: var(--muted); }
+  .stats dd { margin: 0; font-weight: 600; }
+
+  .tabs { position: fixed; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(4, 1fr);
+    background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); z-index: 5; }
+  .tabs button { border: 0; background: none; padding: 8px 0 10px; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    font-size: 12px; color: var(--muted); cursor: pointer; }
+  .tabs svg { width: 24px; height: 24px; }
+  .tabs button.on { color: var(--accent); font-weight: 600; }
+
+  .sheet { position: fixed; inset: 0; z-index: 10; visibility: hidden; }
+  .sheet.open { visibility: visible; }
+  .backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, .35); opacity: 0; transition: opacity .2s; }
+  .sheet.open .backdrop { opacity: 1; }
+  .panel { position: absolute; left: 0; right: 0; bottom: 0; max-height: 92vh; overflow-y: auto; background: var(--surface);
+    border-radius: 20px 20px 0 0; padding: 20px 16px calc(20px + env(safe-area-inset-bottom)); transform: translateY(100%);
+    transition: transform .22s ease-out; max-width: 560px; margin: 0 auto; }
+  .sheet.open .panel { transform: none; }
+  .panel h2 { margin: 0 40px 4px 0; font-size: 22px; }
+  .panel .why { color: var(--muted); margin-top: 0; }
+  .close { position: absolute; top: 10px; right: 8px; color: var(--muted); }
+  .chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 16px 0; }
+  .chip { min-height: 48px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); font-weight: 600; cursor: pointer; }
+  .chip.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .field { display: block; margin: 12px 0; }
+  .field span { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+  .field em { font-style: normal; }
+  .field input { width: 100%; min-height: 48px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); padding: 0 12px; }
+  .field input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .two .field { margin: 4px 0; }
+
+  #toast { position: fixed; left: 16px; right: 16px; bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 20; max-width: 528px; margin: 0 auto;
+    background: var(--text); color: var(--bg); border-radius: 12px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;
+    gap: 12px; opacity: 0; transform: translateY(10px); pointer-events: none; transition: .2s; }
+  #toast.show { opacity: 1; transform: none; pointer-events: auto; }
+  #toast .link { color: var(--accent-soft); }
+</style>
+</head>
+<body>
+<header><h1>Seeds</h1><span>water what you love</span></header>
+<main id="view"></main>
+
+<nav class="tabs">
+  <button data-tab="water"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>Water</button>
+  <button data-tab="week"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 20V12M10 20V6M15 20v-9M20 20V9"/></svg>Week</button>
+  <button data-tab="seeds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9M12 12c0-4 3-6 7-6 0 4-3 6-7 6zM12 15c0-3-2.5-5-6-5 0 3 2.5 5 6 5z"/></svg>Seeds</button>
+  <button data-tab="backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Backup</button>
+</nav>
+
+<div id="sheet" class="sheet"><div class="backdrop"></div><div class="panel" role="dialog" aria-modal="true"></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="store.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
